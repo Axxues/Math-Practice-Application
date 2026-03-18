@@ -1,0 +1,107 @@
+﻿@model Quiz
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            
+            <div class="card quiz-card p-4 p-sm-5 text-center">
+                
+                <div class="d-flex justify-content-between align-items-center mb-4 text-muted fw-bold">
+                    <span><i class="bi bi-lightning-charge-fill text-warning"></i> @(Model.Customize.Difficulty == 1 ? "Easy" : "Difficult")</span>
+                    <span class="badge bg-light text-dark border" aria-live="polite"><span id="qCounter">0 / @Model.TotalItems</span></span>
+                </div>
+                
+                <div id="mathDisplay" class="math-display mb-4">
+                </div>
+
+                <form asp-action="Results" method="POST" id="quizForm">
+                    <input type="hidden" name="Operation" value="@Model.Customize?.Operation" />
+                    <input type="hidden" name="Difficulty" value="@Model.Customize?.Difficulty" />
+                    <input type="hidden" name="NumberOfItems" value="@Model.Customize?.NumberOfItems" />
+                    <div id="questions">
+                        @for (int i = 0; i < Model.Questions.Count; i++)
+                        {
+                            var q = Model.Questions[i];
+                            <div class="d-none question" data-index="@i" data-id="@q.Id" data-num1="@q.Numbers.ElementAt(0)" data-num2="@q.Numbers.ElementAt(1)" data-op="@q.Operation">
+                                <input type="hidden" name="QuestionIds" value="@q.Id" />
+                                <input type="hidden" name="RightAnswers" value="@q.RightAnswer" />
+                                <div class="d-flex justify-content-center mb-4">
+                                    <input type="number" name="UserAnswers" class="form-control input-massive text-center py-3 user-answer" style="max-width: 250px;" placeholder="0" autocomplete="off" required>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="d-flex justify-content-center gap-3">
+                        <button type="button" id="prevBtn" class="btn btn-outline-secondary btn-lg btn-pill px-4" disabled>
+                            <i class="bi bi-arrow-left"></i> Previous
+                        </button>
+                        <button type="button" id="nextBtn" class="btn btn-success btn-lg px-5 btn-pill shadow-sm">
+                            Next <i class="bi bi-check2 ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function(){
+        const questions = Array.from(document.querySelectorAll('.question'));
+        const mathDisplay = document.getElementById('mathDisplay');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const form = document.getElementById('quizForm');
+        let index = 0;
+
+        function render() {
+            questions.forEach(q => q.classList.add('d-none'));
+            const current = questions[index];
+            current.classList.remove('d-none');
+            const num1 = current.getAttribute('data-num1');
+            const num2 = current.getAttribute('data-num2');
+            const opAttr = current.getAttribute('data-op') || '+';
+            mathDisplay.textContent = `${num1} ${opAttr} ${num2} = ?`;
+
+            // update counter
+            const counter = document.getElementById('qCounter');
+            if (counter) {
+                counter.textContent = `${index + 1} / ${questions.length}`;
+            }
+
+            prevBtn.disabled = index === 0;
+            nextBtn.textContent = index === questions.length - 1 ? 'Submit' : 'Next';
+        }
+
+        nextBtn.addEventListener('click', function(){
+            // validate current answer
+            const current = questions[index];
+            const input = current.querySelector('.user-answer');
+            if (!input.value) { input.reportValidity(); return; }
+
+            if (index === questions.length -1) {
+                // submit
+                form.submit();
+                return;
+            }
+
+            index++;
+            render();
+            const nextInput = questions[index].querySelector('.user-answer');
+            nextInput.focus();
+        });
+
+        prevBtn.addEventListener('click', function(){
+            if (index === 0) return;
+            index--;
+            render();
+            const input = questions[index].querySelector('.user-answer');
+            input.focus();
+        });
+
+        // initialize
+        render();
+        const firstInput = questions[0].querySelector('.user-answer');
+        firstInput.focus();
+    })();
+</script>

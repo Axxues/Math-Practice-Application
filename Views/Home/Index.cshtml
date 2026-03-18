@@ -1,0 +1,57 @@
+﻿@model Customize
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+            <div class="card quiz-card p-4 p-sm-5">
+                <div class="text-center mb-4">
+                    <i class="bi bi-calculator text-primary" style="font-size: 3rem;"></i>
+                    <h2 class="fw-bold mt-2 text-dark">Math Master</h2>
+                    <p class="text-muted">Customize your practice session.</p>
+                </div>
+                
+                <form asp-action="Quiz" method="POST">
+                    
+                    <div class="mb-4">
+                        <label asp-for="Operation" class="form-label fw-bold text-secondary">Operation</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-plus-slash-minus"></i></span>
+                            <select id="operation" asp-for="Operation" class="form-select border-start-0 ps-0" required>
+                                <option value="+">Addition (+)</option>
+                                <option value="-">Subtraction (-)</option>
+                                <option value="×">Multiplication (×)</option>
+                                <option value="÷">Division (÷)</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="Operation" class="danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Difficulty" class="form-label fw-bold text-secondary">Difficulty</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-bar-chart-fill"></i></span>
+                            <select id="difficulty" asp-for="Difficulty" class="form-select border-start-0 ps-0" required>
+                                <option value="1">Easy (Single-digit)</option>
+                                <option value="2">Difficult (Multi-digit)</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="Difficulty" class="danger"></span>
+                    </div>
+
+                    <div class="mb-5">
+                        <label asp-for="NumberOfItems" class="form-label fw-bold text-secondary">Number of Items</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-123"></i></span>
+                            <input type="number" id="itemCount" asp-for="NumberOfItems" class="form-control border-start-0 ps-0" min="1" max="50" value="5" required>
+                        </div>
+                        <span asp-validation-for="NumberOfItems" class="danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100 btn-pill shadow-sm">
+                        Start Practice <i class="bi bi-arrow-right-circle ms-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

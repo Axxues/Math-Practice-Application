@@ -1,0 +1,45 @@
+﻿
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card quiz-card p-4 p-sm-5 text-center">
+                
+                <div class="mb-3">
+                    <i class="bi bi-trophy-fill text-warning" style="font-size: 4rem;"></i>
+                </div>
+
+                <h2 class="fw-bold mb-2">Practice Complete!</h2>
+                
+@model MathPracticeApplication.Models.ResultsViewModel
+
+                <div class="display-1 fw-bold text-primary my-4">
+                    @Model.Score <span class="text-muted fs-3">/ @Model.TotalItems</span>
+                </div>
+
+                @{ var passed = Model.Score >= (Model.TotalItems / 2.0); }
+
+                <div class="p-3 rounded-4 bg-@((passed) ? "success" : "danger") bg-opacity-10 mb-5">
+                    <h4 class="text-@((passed) ? "success" : "danger") mb-0 fw-bold">@((passed) ? "🎉 Passed! Outstanding job!" : "❌ Failed — Try again to improve!")</h4>
+                </div>
+                
+                <p class="text-muted fw-bold mb-4">Ready for another round?</p>
+                
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                    <form asp-action="Quiz" method="post" class="d-inline">
+                        <input type="hidden" name="Operation" value="@Model.Customize?.Operation" />
+                        <input type="hidden" name="Difficulty" value="@Model.Customize?.Difficulty" />
+                        <input type="hidden" name="NumberOfItems" value="@Model.Customize?.NumberOfItems" />
+                        <button type="submit" class="btn btn-primary btn-lg btn-pill px-4 shadow-sm">
+                            <i class="bi bi-arrow-counterclockwise me-2"></i> Retry
+                        </button>
+                    </form>
+                    <a href="/Home/Index" class="btn btn-outline-secondary btn-lg btn-pill px-4">
+                        Quit
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
